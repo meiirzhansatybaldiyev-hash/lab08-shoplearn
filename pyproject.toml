@@ -1,0 +1,18 @@
+[project]
+name = "shoplearn"
+version = "1.0.0"
+description = "Lab 08: a resumable Q-learner for the Lab 07 shop"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["lab08_core.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

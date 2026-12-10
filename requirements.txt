@@ -1,0 +1,10 @@
+# Pinned for Python 3.12. Install with: pip install -r requirements.txt
+numpy==2.5.5
+pytest==9.2.0
+ruff==0.17.6
+# pytest's own dependencies, pinned too
+colorama==0.4.6 ; sys_platform == "win32"
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0

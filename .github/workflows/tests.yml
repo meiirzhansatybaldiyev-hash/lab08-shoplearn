@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Lab 07 self-checks
+        run: python -c "import lab08_core as c, shoplearn.learners as l; c.check_bellman_backup(l.bellman_backup); c.check_q_learning(l.epsilon_greedy, l.q_update)"
+      - name: Tests
+        run: pytest
+      - name: Smoke test of the README commands
+        shell: bash
+        run: |
+          python -m shoplearn train --fee 200 --days 2000 --seed 0 --out ck.json
+          python -m shoplearn train --fee 200 --days 1000 --seed 0 --resume ck.json --out ck.json
+          python -m shoplearn evaluate ck.json
